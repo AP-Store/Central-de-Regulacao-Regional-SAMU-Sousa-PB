@@ -483,23 +483,9 @@
       registerServiceWorker();
     });
 
-    function shouldBypassIframe() {
-      const ua = navigator.userAgent || '';
-      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram/i.test(ua);
-      return isIOS || isInAppBrowser;
-    }
-
     function openAppFrame(title, url) {
       if (!url || !url.trim()) return;
-      const targetUrl = url.trim();
-
-      if (shouldBypassIframe()) {
-        window.location.href = targetUrl;
-        return;
-      }
-
-      currentFrameUrl = targetUrl;
+      currentFrameUrl = url.trim();
       document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;
       document.getElementById('appFrameStage').src = currentFrameUrl;
       document.getElementById('hubMainView').classList.add('hidden');

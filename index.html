@@ -185,6 +185,8 @@
       gap: 12px;
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
       box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
+      cursor: pointer;
+      text-align: left;
     }
 
     .link-btn:hover {
@@ -296,11 +298,69 @@
       pointer-events: none;
     }
 
+    .frame-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame-bar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .frame-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frame-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .frame-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .frame-btn.back {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .frame-stage {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--surface);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="hub-wrap">
+  <div class="hub-wrap" id="hubMainView">
     <div class="top-bar">
       <button type="button" id="installAppBtn" class="pill-btn install-btn hidden" onclick="triggerInstallPrompt()">Instalar App</button>
       <button type="button" id="themeToggle" class="pill-btn" onclick="toggleTheme()">Modo Claro</button>
@@ -325,23 +385,23 @@
     </div>
 
     <nav class="link-list" aria-label="Sistemas do SAMU">
-      <a class="link-btn equipes-card" id="equipesLink" href="https://script.google.com/macros/s/AKfycbyKv6KcI-9C0DwGWkEz4coNDAtuCl2dZp02d7eDGoJWg6K4f9LaaqwdnIuvWtzEZ2FT/exec">
+      <button type="button" class="link-btn equipes-card" id="equipesLink" onclick="openAppFrame('Envio de Equipes', EQUIPES_URL)">
         <span>
           <span class="link-title">Envio de Equipes</span>
           <span class="link-desc">Registro de plantão (07h e 19h) e painel da regulação</span>
           <span class="vtr-scope-tag">Todas as bases • 5 USA e 23 USB</span>
         </span>
         <span class="arrow">→</span>
-      </a>
+      </button>
 
-      <a class="link-btn farmacia-card" id="farmaciaLink" href="https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec">
+      <button type="button" class="link-btn farmacia-card" id="farmaciaLink" onclick="openAppFrame('Sistema Farmácia', FARMACIA_URL)">
         <span>
           <span class="link-title">Sistema Farmácia</span>
           <span class="link-desc">Solicitação de insumos, controle CAF e painel restrito</span>
           <span class="vtr-scope-tag">Exclusivo: USA 01/01 • USB 01, 02, 03, 20 e 21</span>
         </span>
         <span class="arrow">→</span>
-      </a>
+      </button>
 
       <a
         class="wa-btn"
@@ -365,6 +425,22 @@
     </div>
   </div>
 
+  <div class="frame-overlay hidden" id="appFrameOverlay">
+    <div class="frame-bar">
+      <div class="frame-title" id="frameTitleLabel">SAMU 192 Sousa-PB</div>
+      <div class="frame-actions">
+        <button type="button" class="frame-btn" onclick="reloadAppFrame()">Atualizar</button>
+        <button type="button" class="frame-btn back" onclick="closeAppFrame()">← Hub</button>
+      </div>
+    </div>
+    <iframe
+      id="appFrameStage"
+      class="frame-stage"
+      title="Aplicativo SAMU"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+  </div>
+
   <div class="corner-credit" aria-hidden="true">
     AP Store - Desenvolvimento de Sistemas<br/>
     (83)98639-4999
@@ -375,21 +451,12 @@
     const FARMACIA_URL = 'https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec';
     const CENTRAL_WHATSAPP_URL = 'https://wa.me/558391369980';
     let deferredInstallPrompt = null;
+    let currentFrameUrl = '';
 
     document.addEventListener('DOMContentLoaded', () => {
       const saved = localStorage.getItem('samu_hub_dark');
       const isDark = saved === null ? true : saved === '1';
       applyTheme(isDark);
-
-      const equipesEl = document.getElementById('equipesLink');
-      if (EQUIPES_URL && EQUIPES_URL.trim()) {
-        equipesEl.href = EQUIPES_URL.trim();
-      }
-
-      const farmaciaEl = document.getElementById('farmaciaLink');
-      if (FARMACIA_URL && FARMACIA_URL.trim()) {
-        farmaciaEl.href = FARMACIA_URL.trim();
-      }
 
       const waEl = document.getElementById('whatsappCentralBtn');
       if (waEl && CENTRAL_WHATSAPP_URL && CENTRAL_WHATSAPP_URL.trim()) {
@@ -398,6 +465,31 @@
 
       registerServiceWorker();
     });
+
+    function openAppFrame(title, url) {
+      if (!url || !url.trim()) return;
+      currentFrameUrl = url.trim();
+      document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;
+      document.getElementById('appFrameStage').src = currentFrameUrl;
+      document.getElementById('hubMainView').classList.add('hidden');
+      document.getElementById('appFrameOverlay').classList.remove('hidden');
+    }
+
+    function reloadAppFrame() {
+      const frame = document.getElementById('appFrameStage');
+      if (!frame || !currentFrameUrl) return;
+      frame.src = 'about:blank';
+      setTimeout(() => {
+        frame.src = currentFrameUrl;
+      }, 60);
+    }
+
+    function closeAppFrame() {
+      document.getElementById('appFrameOverlay').classList.add('hidden');
+      document.getElementById('appFrameStage').src = 'about:blank';
+      document.getElementById('hubMainView').classList.remove('hidden');
+      currentFrameUrl = '';
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();

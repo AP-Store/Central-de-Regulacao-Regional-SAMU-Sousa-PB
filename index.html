@@ -387,7 +387,7 @@
       <h1 class="hub-title">Central de Regulação Regional – Sousa-PB</h1>
       <p class="hub-sub">Acesso rápido aos sistemas operacionais das bases e da Central</p>
       <span class="cycle-pill">Vigência • Janeiro 2027</span>
-      <span class="cycle-pill">v1.0.0</span>
+      <span class="cycle-pill">v1.0.1</span>
     </div>
 
     <nav class="link-list" aria-label="Sistemas do SAMU">
@@ -444,6 +444,7 @@
     <div class="frame-bar">
       <div class="frame-title" id="frameTitleLabel">SAMU 192 Sousa-PB</div>
       <div class="frame-actions">
+        <button type="button" class="frame-btn" onclick="openCurrentDirect()">Abrir direto</button>
         <button type="button" class="frame-btn" onclick="reloadAppFrame()">Atualizar</button>
         <button type="button" class="frame-btn back" onclick="closeAppFrame()">← Hub</button>
       </div>
@@ -482,13 +483,32 @@
       registerServiceWorker();
     });
 
+    function shouldBypassIframe() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram/i.test(ua);
+      return isIOS || isInAppBrowser;
+    }
+
     function openAppFrame(title, url) {
       if (!url || !url.trim()) return;
-      currentFrameUrl = url.trim();
+      const targetUrl = url.trim();
+
+      if (shouldBypassIframe()) {
+        window.location.href = targetUrl;
+        return;
+      }
+
+      currentFrameUrl = targetUrl;
       document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;
       document.getElementById('appFrameStage').src = currentFrameUrl;
       document.getElementById('hubMainView').classList.add('hidden');
       document.getElementById('appFrameOverlay').classList.remove('hidden');
+    }
+
+    function openCurrentDirect() {
+      if (!currentFrameUrl) return;
+      window.open(currentFrameUrl, '_blank', 'noopener,noreferrer');
     }
 
     function reloadAppFrame() {

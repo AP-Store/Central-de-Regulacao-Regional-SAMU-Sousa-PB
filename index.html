@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAMU Sousa" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png" />
+  <title>SAMU 192 Sousa-PB | Central de Links Operacionais</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --primary: #0f172a;
+      --accent: #dc2626;
+      --emerald: #16a34a;
+      --emerald-bg: rgba(22, 163, 74, 0.12);
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --tag-border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    body.dark-mode {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --primary: #090d16;
+      --accent: #e11d48;
+      --emerald: #22c55e;
+      --emerald-bg: rgba(34, 197, 94, 0.14);
+      --tag-bg: rgba(148, 163, 184, 0.12);
+      --tag-text: #cbd5e1;
+      --tag-border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263244;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 56px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hub-wrap {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.install-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+    }
+
+    .logo-samu-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.12);
+      overflow: hidden;
+    }
+
+    .logo-samu-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-samu-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hub-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .hub-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .cycle-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    .link-btn.equipes-card {
+      border-left: 5px solid var(--accent);
+    }
+
+    .link-btn.farmacia-card {
+      border-left: 5px solid var(--emerald);
+    }
+
+    .link-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+    }
+
+    .link-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .vtr-scope-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+    }
+
+    .arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .corner-credit {
+      position: fixed;
+      right: 10px;
+      bottom: 8px;
+      z-index: 15;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+      line-height: 1.25;
+      text-align: right;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <div class="top-bar">
+      <button type="button" id="installAppBtn" class="pill-btn install-btn hidden" onclick="triggerInstallPrompt()">Instalar App</button>
+      <button type="button" id="themeToggle" class="pill-btn" onclick="toggleTheme()">Modo Claro</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="logo-samu-wrap">
+        <img
+          id="samuHubLogo"
+          class="logo-samu-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png"
+          alt="Logo Oficial SAMU 192 – SUS"
+          onload="onHubLogoLoad()"
+          onerror="onHubLogoError()"
+        />
+        <div id="samuHubLogoFallback" class="logo-samu-fallback">SAMU<br/>192</div>
+      </div>
+      <h1 class="hub-title">Central de Regulação Regional – Sousa-PB</h1>
+      <p class="hub-sub">Acesso rápido aos sistemas operacionais das bases e da Central</p>
+      <span class="cycle-pill">Vigência • Janeiro 2027</span></p>
+      <span class="cycle-pill">v1.0.0</span>
+    </div>
+
+    <nav class="link-list" aria-label="Sistemas do SAMU">
+      <a class="link-btn equipes-card" id="equipesLink" href="https://script.google.com/macros/s/AKfycbyKv6KcI-9C0DwGWkEz4coNDAtuCl2dZp02d7eDGoJWg6K4f9LaaqwdnIuvWtzEZ2FT/exec">
+        <span>
+          <span class="link-title">Envio de Equipes</span>
+          <span class="link-desc">Registro de plantão (07h e 19h) e painel da regulação</span>
+          <span class="vtr-scope-tag">Todas as bases • 5 USA e 23 USB</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-btn farmacia-card" id="farmaciaLink" href="https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec">
+        <span>
+          <span class="link-title">Sistema Farmácia</span>
+          <span class="link-desc">Solicitação de insumos, controle CAF e painel restrito</span>
+          <span class="vtr-scope-tag">Exclusivo: USA 01/01 • USB 01, 02, 03, 20 e 21</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <div class="footer-note">
+      R. Cônego José Viana, 34 – Estação, Sousa – PB<br/>
+      Central de Regulação Regional SAMU 192</p>
+      WhatsApp: 83 9136-9980
+    </div>
+  </div>
+
+  <div class="corner-credit" aria-hidden="true">
+    AP Store - Desenvolvimento de Sistemas<br/>
+    (83)98639-4999
+  </div>
+
+  <script>
+    const EQUIPES_URL = 'https://script.google.com/macros/s/AKfycbyKv6KcI-9C0DwGWkEz4coNDAtuCl2dZp02d7eDGoJWg6K4f9LaaqwdnIuvWtzEZ2FT/exec';
+    const FARMACIA_URL = 'https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec';
+    let deferredInstallPrompt = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('samu_hub_dark');
+      const isDark = saved === null ? true : saved === '1';
+      applyTheme(isDark);
+
+      const equipesEl = document.getElementById('equipesLink');
+      if (EQUIPES_URL && EQUIPES_URL.trim()) {
+        equipesEl.href = EQUIPES_URL.trim();
+      }
+
+      const farmaciaEl = document.getElementById('farmaciaLink');
+      if (FARMACIA_URL && FARMACIA_URL.trim()) {
+        farmaciaEl.href = FARMACIA_URL.trim();
+      }
+
+      registerServiceWorker();
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('installAppBtn').classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
+    });
+
+    async function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    function onHubLogoLoad() {
+      document.getElementById('samuHubLogo').style.display = 'block';
+      document.getElementById('samuHubLogoFallback').style.display = 'none';
+    }
+
+    function onHubLogoError() {
+      document.getElementById('samuHubLogo').style.display = 'none';
+      document.getElementById('samuHubLogoFallback').style.display = 'flex';
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      document.getElementById('themeToggle').textContent = dark ? 'Modo Claro' : 'Modo Noturno';
+      localStorage.setItem('samu_hub_dark', dark ? '1' : '0');
+    }
+
+    function toggleTheme() {
+      const next = !document.body.classList.contains('dark-mode');
+      applyTheme(next);
+    }
+  </script>
+</body>
+</html>

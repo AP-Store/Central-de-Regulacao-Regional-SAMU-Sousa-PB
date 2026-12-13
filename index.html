@@ -3,391 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>SAMU Sousa-PB | Informativo de Equipes 2027</title>
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAMU Sousa" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png" />
+  <title>SAMU 192 Sousa-PB | Central de Links Operacionais</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
+      --surface-hover: #f8fafc;
       --primary: #0f172a;
       --accent: #dc2626;
-      --accent-dark: #991b1b;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-text: #166534;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --red-text: #991b1b;
-      --yellow: #eab308;
-      --yellow-bg: #fef9c3;
-      --yellow-text: #854d0e;
+      --emerald: #16a34a;
+      --wa-green: #15803d;
+      --wa-hover: #166534;
+      --emerald-bg: rgba(22, 163, 74, 0.12);
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --tag-border: #cbd5e1;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #cbd5e1;
-      --card-border: #e2e8f0;
-      --radius: 12px;
+      --radius: 16px;
     }
 
     body.dark-mode {
-      --bg: #0b1120;
+      --bg: #070b14;
       --surface: #111827;
-      --surface-soft: #1e293b;
+      --surface-hover: #172033;
       --primary: #090d16;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.16);
-      --green-text: #86efac;
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.18);
-      --red-text: #fca5a5;
-      --yellow: #facc15;
-      --yellow-bg: rgba(250, 204, 21, 0.18);
-      --yellow-text: #fde047;
-      --text: #f1f5f9;
+      --accent: #e11d48;
+      --emerald: #22c55e;
+      --wa-green: #16a34a;
+      --wa-hover: #15803d;
+      --emerald-bg: rgba(34, 197, 94, 0.14);
+      --tag-bg: rgba(148, 163, 184, 0.12);
+      --tag-text: #cbd5e1;
+      --tag-border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --card-border: #263244;
+      --border: #263244;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.45; transition: background 0.2s ease, color 0.2s ease; }
 
-    .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 16px;
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 4px solid var(--accent);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 24px 16px 64px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .logo-wrap {
-      width: 48px;
-      height: 48px;
+    .hub-wrap {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.install-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+    }
+
+    .logo-samu-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       background: #ffffff;
-      padding: 3px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.12);
       overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
     }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .logo-fallback {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 11px;
+
+    .logo-samu-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-samu-fallback {
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.1;
       display: none;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
-    .brand-title { font-size: 15px; font-weight: 700; }
-    .brand-sub { font-size: 11.5px; color: #cbd5e1; }
 
-    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      min-height: 40px;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-    .btn-outline:hover { background: rgba(255,255,255,0.22); }
-    .btn-ghost { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { filter: brightness(0.96); }
-    .btn-wa { background: #16a34a; color: #fff; padding: 9px 12px; font-size: 13px; min-height: 38px; }
-    .btn-wa:hover { background: #15803d; }
-    .btn-sm { padding: 8px 11px; font-size: 12.5px; min-height: 38px; }
-
-    .container { max-width: 980px; margin: 16px auto; padding: 0 12px 64px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.08);
-      margin-bottom: 16px;
-    }
-
-    .shift-banner {
-      background: var(--primary);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      border-left: 5px solid var(--accent);
-    }
-    .shift-banner-label {
-      font-size: 11px;
+    .hub-title {
+      font-size: 18px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #cbd5e1;
-    }
-    .shift-banner-date {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
+      letter-spacing: -0.2px;
     }
 
-    .central-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: 10px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-    }
-    .central-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .central-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      font-size: 13.5px;
-    }
-    .central-item strong { color: var(--muted); font-weight: 700; }
-
-    .step-block {
-      border-top: 1px solid var(--card-border);
-      padding-top: 16px;
-      margin-top: 16px;
-    }
-    .step-block:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-
-    .step-label {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--red-text);
-      background: var(--red-bg);
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .section-title { font-size: 17px; font-weight: 800; color: var(--text); }
-    .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    .seq-list { display: flex; flex-direction: column; gap: 14px; }
-
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 13px; font-weight: 700; color: var(--text); }
-    .req { color: var(--accent); }
-    .opt { color: var(--muted); font-weight: 600; font-size: 12px; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px;
-      background: var(--surface);
-      color: var(--text);
-      min-height: 46px;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
-    }
-    textarea { min-height: 92px; resize: vertical; }
-
-    .inline-add { display: flex; gap: 8px; margin-top: 4px; }
-    .inline-add input { min-height: 40px; padding: 8px 12px; font-size: 15px; }
-
-    .date-filter-row { display: flex; gap: 8px; align-items: center; }
-    .date-filter-row input[type="date"] { flex: 1; }
-
-    .notice-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .checks { display: flex; flex-direction: column; gap: 8px; }
-    .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 44px;
-    }
-    .check-pill input { width: 20px; height: 20px; min-height: 20px; margin: 0; flex-shrink: 0; }
-
-    .alert-banner {
-      background: var(--red-bg);
-      border-left: 4px solid var(--accent);
-      padding: 12px 14px;
-      border-radius: 8px;
+    .hub-sub {
       font-size: 13px;
-      color: var(--red-text);
-      margin-bottom: 16px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
-    .form-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-    }
-    .kpi-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; color: var(--text); }
-
-    .team-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-
-    .team-card {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-left: 6px solid var(--green);
-      border-radius: 10px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      text-align: left;
-    }
-    .team-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(15,23,42,0.12);
-    }
-
-    .team-card.status-ativa { border-left-color: var(--green); }
-    .team-card.status-baixada { border-left-color: var(--red); background: var(--red-bg); }
-    .team-card.status-desinfeccao { border-left-color: var(--yellow); background: var(--yellow-bg); }
-
-    .team-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .vtr-tag { font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .base-tag { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .team-meta { font-size: 11.5px; color: var(--muted); }
-    .team-summary { font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .team-hint { font-size: 11px; font-weight: 700; color: var(--muted); }
-
-    .badge {
-      font-size: 10.5px;
+    .cycle-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
       text-transform: uppercase;
-      white-space: nowrap;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
     }
-    .badge-ativa { background: var(--green-bg); color: var(--green-text); border: 1px solid rgba(22,163,74,0.35); }
-    .badge-baixada { background: var(--red-bg); color: var(--red-text); border: 1px solid rgba(220,38,38,0.35); }
-    .badge-desinfeccao { background: var(--yellow-bg); color: var(--yellow-text); border: 1px solid rgba(202,138,4,0.45); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 40;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    .link-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .modal-head {
+
+    .link-btn {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      text-decoration: none;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--card-border);
+      gap: 12px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
+      cursor: pointer;
+      text-align: left;
     }
-    .detail-list {
-      background: var(--surface-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13.5px;
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    .link-btn.equipes-card {
+      border-left: 5px solid var(--accent);
+    }
+
+    .link-btn.farmacia-card {
+      border-left: 5px solid var(--emerald);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: var(--wa-green);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      text-decoration: none;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+      transition: transform 0.14s ease, background 0.14s ease;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
     }
-    .status-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+
+    .wa-btn:hover {
+      transform: translateY(-1px);
+      background: var(--wa-hover);
     }
-    .wa-row { display: flex; flex-direction: column; gap: 8px; }
+
+    .wa-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.92;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .link-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+    }
+
+    .link-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .vtr-scope-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+    }
+
+    .arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .wa-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
     .corner-credit {
       position: fixed;
@@ -406,962 +298,243 @@
       pointer-events: none;
     }
 
-    .hidden { display: none !important; }
-
-    .toast {
+    .frame-overlay {
       position: fixed;
-      bottom: 16px;
-      left: 12px;
-      right: 12px;
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--primary);
-      color: #fff;
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      z-index: 50;
-      text-align: center;
+      inset: 0;
+      z-index: 30;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
     }
 
-    @media (min-width: 720px) {
-      .container { margin: 22px auto; padding: 0 18px 64px; }
-      .card { padding: 20px; }
-      .central-grid { grid-template-columns: repeat(2, 1fr); gap: 8px 14px; }
-      .notice-bar { flex-direction: row; align-items: center; justify-content: space-between; }
-      .checks { flex-direction: row; flex-wrap: wrap; }
-      .check-pill { flex: 1 1 180px; }
-      .form-footer { flex-direction: row; justify-content: flex-end; }
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-      .team-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .wa-row { flex-direction: row; flex-wrap: wrap; }
-      input, select, textarea { font-size: 15px; }
+    .frame-bar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 3px solid var(--accent);
     }
+
+    .frame-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frame-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .frame-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .frame-btn.back {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .frame-stage {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--surface);
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo-wrap" id="logoWrap">
+  <div class="hub-wrap" id="hubMainView">
+    <div class="top-bar">
+      <button type="button" id="installAppBtn" class="pill-btn install-btn hidden" onclick="triggerInstallPrompt()">Instalar App</button>
+      <button type="button" id="themeToggle" class="pill-btn" onclick="toggleTheme()">Modo Claro</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="logo-samu-wrap">
         <img
-          id="samuLogoImg"
+          id="samuHubLogo"
+          class="logo-samu-img"
           src="https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png"
-          alt="Logo Oficial SAMU 192"
-          onload="onLogoLoaded()"
-          onerror="onLogoError()"
+          alt="Logo Oficial SAMU 192 – SUS"
+          onload="onHubLogoLoad()"
+          onerror="onHubLogoError()"
         />
-        <div id="samuLogoFallback" class="logo-fallback">SAMU<br/>192</div>
+        <div id="samuHubLogoFallback" class="logo-samu-fallback">SAMU<br/>192</div>
       </div>
-      <div>
-        <div class="brand-title">Central de Regulação Regional - Sousa-PB</div>
-        <div class="brand-sub">Informativo de Equipes • Ciclo 2027</div>
+      <h1 class="hub-title">Central de Regulação Regional – Sousa-PB</h1>
+      <p class="hub-sub">Acesso rápido aos sistemas operacionais das bases e da Central</p>
+      <span class="cycle-pill">Vigência • Janeiro 2027</span>
+      <span class="cycle-pill">v1.0.0</span>
+    </div>
+
+    <nav class="link-list" aria-label="Sistemas do SAMU">
+      <button type="button" class="link-btn equipes-card" id="equipesLink" onclick="openAppFrame('Envio de Equipes', EQUIPES_URL)">
+        <span>
+          <span class="link-title">Envio de Equipes</span>
+          <span class="link-desc">Registro de plantão (07h e 19h) e painel da regulação</span>
+          <span class="vtr-scope-tag">Todas as bases • 5 USA e 23 USB</span>
+        </span>
+        <span class="arrow">→</span>
+      </button>
+
+      <button type="button" class="link-btn farmacia-card" id="farmaciaLink" onclick="openAppFrame('Sistema Farmácia', FARMACIA_URL)">
+        <span>
+          <span class="link-title">Sistema Farmácia</span>
+          <span class="link-desc">Solicitação de insumos, controle CAF e painel restrito</span>
+          <span class="vtr-scope-tag">Exclusivo: USA 01/01 • USB 01, 02, 03, 20 e 21</span>
+        </span>
+        <span class="arrow">→</span>
+      </button>
+
+      <a
+        class="wa-btn"
+        id="whatsappCentralBtn"
+        href="https://wa.me/558391369980"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>
+          <span>Falar no WhatsApp da Central</span>
+          <span class="wa-sub">(83) 9136-9980 • Suporte e contato operacional</span>
+        </span>
+        <span class="wa-arrow">↗</span>
+      </a>
+    </nav>
+
+    <div class="footer-note">
+      R. Cônego José Viana, 34 – Estação, Sousa – PB<br/>
+      Central de Regulação Regional SAMU 192<br/>
+      WhatsApp: 83 9136-9980
+    </div>
+  </div>
+
+  <div class="frame-overlay hidden" id="appFrameOverlay">
+    <div class="frame-bar">
+      <div class="frame-title" id="frameTitleLabel">SAMU 192 Sousa-PB</div>
+      <div class="frame-actions">
+        <button type="button" class="frame-btn" onclick="reloadAppFrame()">Atualizar</button>
+        <button type="button" class="frame-btn back" onclick="closeAppFrame()">← Hub</button>
       </div>
     </div>
-    <div class="nav-actions">
-      <button type="button" class="btn btn-outline" onclick="switchView('form')">Enviar Equipe</button>
-      <button type="button" class="btn btn-primary" onclick="switchView('painel')">Painel da Regulação</button>
-      <button type="button" id="btnDarkMode" class="btn btn-outline" onclick="toggleDarkMode()">Modo Noturno</button>
-      <button type="button" id="btnLogoff" class="btn btn-outline hidden" onclick="handleLogoff()">Logoff</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="view-form">
-      <div class="card">
-        <div class="shift-banner">
-          <span class="shift-banner-label">Dia do Plantão</span>
-          <span id="shiftDateHeader" class="shift-banner-date">-</span>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <div class="section-title">Registro de Equipe do Plantão</div>
-          <div class="section-sub">Confira a equipe da Central abaixo e preencha os dados da sua unidade na sequência.</div>
-        </div>
-
-        <div class="central-box">
-          <div class="central-title">Equipe de Plantão na Central de Regulação</div>
-          <div class="central-grid">
-            <div class="central-item"><strong>Rádio Operador:</strong> <span id="centralRoDisplay">-</span></div>
-            <div class="central-item"><strong>Médico Regulador 1:</strong> <span id="centralMed1Display">-</span></div>
-            <div class="central-item"><strong>Médico Regulador 2:</strong> <span id="centralMed2Display">-</span></div>
-            <div class="central-item"><strong>Médico Regulador 3:</strong> <span id="centralMed3Display">-</span></div>
-            <div class="central-item" style="grid-column:1 / -1;"><strong>TARM's:</strong> <span id="centralTarmsDisplay">-</span></div>
-          </div>
-        </div>
-
-        <div class="alert-banner">
-          <strong>Comunicação e Alertas:</strong> Informe sempre saída da base, chegada/saída no QTH, unidade de saúde e retorno. Desinfecção ou baixa devem ser comunicadas ao RO e marcadas no status da VTR.
-        </div>
-
-        <form id="teamForm" onsubmit="handleFormSubmit(event)" novalidate>
-          <div class="step-block">
-            <span class="step-label">1. Dados do Plantão e Unidade</span>
-            <div class="seq-list">
-              <div class="field">
-                <label for="dataPlantao">Data do Plantão <span class="req">*</span></label>
-                <input type="date" id="dataPlantao" onchange="updateShiftDateHeader()" required />
-              </div>
-
-              <div class="field">
-                <label for="horarioPlantao">Horário do Plantão <span class="req">*</span></label>
-                <select id="horarioPlantao" required>
-                  <option value="24 HORAS">24 HORAS</option>
-                  <option value="DIURNO">DIURNO</option>
-                  <option value="NOTURNO">NOTURNO</option>
-                  <option value="12 HORAS">12 HORAS</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="radioOperador">Rádio Operador <span class="req">*</span></label>
-                <select id="radioOperador" required></select>
-                <div class="inline-add">
-                  <input type="text" id="novoRoInput" placeholder="Acrescentar novo RO..." />
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="addOption('RO')">+ RO</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="baseInput">Base Descentralizada <span class="req">*</span></label>
-                <input type="text" id="baseInput" list="basesList" placeholder="Ex.: SOUSA, POMBAL, COREMAS..." required />
-                <datalist id="basesList">
-                  <option value="SOUSA"></option>
-                  <option value="POMBAL"></option>
-                  <option value="COREMAS"></option>
-                  <option value="CATOLÉ DO ROCHA"></option>
-                  <option value="CAJAZEIRAS"></option>
-                  <option value="ITAPORANGA"></option>
-                  <option value="SÃO JOÃO DO RIO DO PEIXE"></option>
-                  <option value="UIRAÚNA"></option>
-                </datalist>
-              </div>
-
-              <div class="field">
-                <label for="vtrSelect">VTR (5 USA / 23 USB) <span class="req">*</span></label>
-                <select id="vtrSelect" required onchange="onVtrChange()"></select>
-                <div class="inline-add">
-                  <input type="text" id="novaVtrInput" placeholder="Expandir VTR (ex.: USB 24)..." />
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="addOption('VTR')">+ VTR</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="statusVtr">Status da VTR <span class="req">*</span></label>
-                <select id="statusVtr" required>
-                  <option value="ATIVA">ATIVA</option>
-                  <option value="BAIXADA">BAIXADA</option>
-                  <option value="DESINFECÇÃO">DESINFECÇÃO</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="step-block">
-            <span class="step-label">2. Comunicação</span>
-            <div class="field">
-              <label>Tipo de Comunicação Disponível <span class="req">*</span></label>
-              <div class="checks">
-                <label class="check-pill"><input type="checkbox" name="comunicacao" value="RÁDIO" checked /> RÁDIO</label>
-                <label class="check-pill"><input type="checkbox" name="comunicacao" value="B.F (TELEFONE)" checked /> B.F (TELEFONE)</label>
-                <label class="check-pill"><input type="checkbox" name="comunicacao" value="APLICATIVO ZELLO" checked /> APLICATIVO ZELLO</label>
-              </div>
-            </div>
-          </div>
-
-          <div class="step-block">
-            <span class="step-label">3. Equipe e Contatos (Sem Apelidos)</span>
-            <div class="seq-list">
-              <div class="field hidden" id="fieldMedico">
-                <label for="medico">Médico Intervencionista (Somente USA) <span class="req">*</span></label>
-                <input type="text" id="medico" placeholder="Nome completo sem apelido" />
-              </div>
-
-              <div class="field hidden" id="fieldTelefoneMedico">
-                <label for="telefoneMedico">Telefone do Médico Intervencionista (Somente USA) <span class="req">*</span></label>
-                <input type="tel" id="telefoneMedico" inputmode="tel" placeholder="(83) 99999-9999" oninput="maskPhone(this)" />
-              </div>
-
-              <div class="field">
-                <label for="enfermeiro">Enfermeiro(a) <span class="req">*</span></label>
-                <input type="text" id="enfermeiro" placeholder="Nome completo sem apelido" required />
-              </div>
-
-              <div class="field">
-                <label for="condutor">Condutor(a) <span class="req">*</span></label>
-                <input type="text" id="condutor" placeholder="Nome completo sem apelido" required />
-              </div>
-
-              <div class="field">
-                <label for="tecnico">Téc. Enfermagem <span class="opt">(Opcional)</span></label>
-                <input type="text" id="tecnico" placeholder="Nome completo sem apelido (opcional)" />
-              </div>
-
-              <div class="field">
-                <label for="telefone1">Telefone para Contato 1 (WhatsApp) <span class="req">*</span></label>
-                <input type="tel" id="telefone1" inputmode="tel" placeholder="(83) 99999-9999" oninput="maskPhone(this)" required />
-              </div>
-
-              <div class="field">
-                <label for="telefone2">Telefone para Contato 2 (WhatsApp) <span class="req">*</span></label>
-                <input type="tel" id="telefone2" inputmode="tel" placeholder="(83) 99999-9999" oninput="maskPhone(this)" required />
-              </div>
-            </div>
-          </div>
-
-          <div class="step-block">
-            <span class="step-label">4. Observações e Envio</span>
-            <div class="field">
-              <label for="observacoes">Observações da Equipe <span class="req">*</span></label>
-              <textarea id="observacoes" placeholder="Ex.: VTR em perfeitas condições, situação da unidade..." required></textarea>
-            </div>
-
-            <div class="form-footer">
-              <button type="button" class="btn btn-ghost" onclick="resetFormForNextTeam()">Limpar Campos</button>
-              <button type="submit" id="submitBtn" class="btn btn-primary">Registrar Equipe no Sistema</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section id="view-painel" class="hidden">
-      <div id="painelAuthCard" class="card" style="max-width:440px; margin:20px auto;">
-        <div class="section-title" style="margin-bottom:6px;">Acesso ao Painel da Regulação</div>
-        <div class="section-sub" style="margin-bottom:14px;">Digite a chave operacional para visualizar o monitoramento das equipes.</div>
-        <div class="field" style="margin-bottom:12px;">
-          <label for="adminPinInput">Chave de Acesso</label>
-          <input type="password" id="adminPinInput" placeholder="Digite a chave..." onkeydown="if(event.key==='Enter') loadDashboard()" />
-        </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="loadDashboard()">Entrar no Painel</button>
-      </div>
-
-      <div id="painelContent" class="hidden">
-        <div class="card">
-          <div class="notice-bar">
-            <div>
-              <div class="section-title" style="font-size:15px;">Comunicado Institucional às Equipes (07h / 19h)</div>
-              <div class="section-sub">Copia a mensagem de vigência janeiro/2027 com o link do aplicativo para os grupos das bases.</div>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="copyInstitutionalNotice()">Copiar Comunicado</button>
-          </div>
-
-          <div class="section-title" style="margin-bottom:4px;">Equipe da Central Visível às Descentralizadas</div>
-          <div class="section-sub" style="margin-bottom:12px;">Atualize os plantonistas da Central para aparecerem na tela inicial das equipes.</div>
-          <div class="seq-list">
-            <div class="field">
-              <label for="cfgCentralRo">Rádio Operador</label>
-              <input type="text" id="cfgCentralRo" placeholder="Nome do Rádio Operador" />
-            </div>
-            <div class="field">
-              <label for="cfgCentralMed1">Médico Regulador 1</label>
-              <input type="text" id="cfgCentralMed1" placeholder="Nome do Médico Regulador 1" />
-            </div>
-            <div class="field">
-              <label for="cfgCentralMed2">Médico Regulador 2</label>
-              <input type="text" id="cfgCentralMed2" placeholder="Nome do Médico Regulador 2" />
-            </div>
-            <div class="field">
-              <label for="cfgCentralMed3">Médico Regulador 3</label>
-              <input type="text" id="cfgCentralMed3" placeholder="Nome do Médico Regulador 3" />
-            </div>
-            <div class="field">
-              <label for="cfgCentralTarms">TARM's</label>
-              <input type="text" id="cfgCentralTarms" placeholder="Ex.: Larissa / Josilene" />
-            </div>
-            <button type="button" id="btnSaveCentral" class="btn btn-primary btn-sm" onclick="handleSaveCentralTeam()">Salvar Equipe da Central</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Equipes</div>
-            <div class="kpi-val" id="kpiTotal">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Ativa (Verde)</div>
-            <div class="kpi-val" style="color:var(--green);" id="kpiAtivas">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Baixada (Vermelho)</div>
-            <div class="kpi-val" style="color:var(--red);" id="kpiBaixadas">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Desinfecção (Amarelo)</div>
-            <div class="kpi-val" style="color:#ca8a04;" id="kpiDesinfeccao">0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="seq-list">
-            <div class="field">
-              <label for="sheetSelect">Mês / Aba</label>
-              <select id="sheetSelect" onchange="loadDashboard()"></select>
-            </div>
-            <div class="field">
-              <label for="filterData">Data do Plantão</label>
-              <div class="date-filter-row">
-                <input type="date" id="filterData" onchange="renderCards()" />
-                <button type="button" class="btn btn-ghost btn-sm" onclick="clearDateFilter()">Todas</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="filterStatus">Status da VTR</label>
-              <select id="filterStatus" onchange="renderCards()">
-                <option value="TODOS">Todos os Status</option>
-                <option value="ATIVA">ATIVA</option>
-                <option value="BAIXADA">BAIXADA</option>
-                <option value="DESINFECÇÃO">DESINFECÇÃO</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="filterSearch">Buscar Base, VTR ou Nome</label>
-              <input type="text" id="filterSearch" placeholder="Digite para filtrar..." oninput="renderCards()" />
-            </div>
-          </div>
-        </div>
-
-        <div id="teamsContainer" class="team-grid"></div>
-      </div>
-    </section>
-  </main>
+    <iframe
+      id="appFrameStage"
+      class="frame-stage"
+      title="Aplicativo SAMU"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+  </div>
 
   <div class="corner-credit" aria-hidden="true">
     AP Store - Desenvolvimento de Sistemas<br/>
-    (83) 9 8639-4999
+    (83)98639-4999
   </div>
-
-  <div id="teamModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeTeamModal()">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <div>
-          <div id="modalTitle" class="vtr-tag" style="font-size:18px;"></div>
-          <div id="modalMeta" class="team-meta"></div>
-        </div>
-        <span id="modalBadge" class="badge"></span>
-      </div>
-
-      <div id="modalDetails" class="detail-list"></div>
-
-      <div class="status-box">
-        <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase;">Alterar Status da VTR no Plantão</div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="modalStatusSelect">Novo Status</label>
-          <select id="modalStatusSelect">
-            <option value="ATIVA">ATIVA (Verde)</option>
-            <option value="BAIXADA">BAIXADA (Vermelho)</option>
-            <option value="DESINFECÇÃO">DESINFECÇÃO (Amarelo)</option>
-          </select>
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="modalStatusNote">Motivo / Registro do R.O. (opcional)</label>
-          <input type="text" id="modalStatusNote" placeholder="Ex.: Baixada para manutenção, troca de VTR..." />
-        </div>
-        <button type="button" id="btnSaveStatus" class="btn btn-primary btn-sm" onclick="saveModalStatus()">Salvar Status da VTR</button>
-      </div>
-
-      <div>
-        <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Contatos WhatsApp</div>
-        <div id="modalWaRow" class="wa-row"></div>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; padding-top:4px;">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="closeTeamModal()">Fechar Janela</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
 
   <script>
-    const PORTAL_APP_URL = 'https://ap-store.github.io/Central-de-Regula-o-Regional-SAMU-Sousa-PB/';
-    const OFFICIAL_SAMU_LOGO = 'https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png';
-
-    let allRecords = [];
-    let filteredRecords = [];
-    let activeModalRecord = null;
-    let currentPin = '';
-    let isPainelAuthenticated = false;
-
-    function getLocalTodayIso() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
+    const EQUIPES_URL = 'https://script.google.com/macros/s/AKfycbyKv6KcI-9C0DwGWkEz4coNDAtuCl2dZp02d7eDGoJWg6K4f9LaaqwdnIuvWtzEZ2FT/exec';
+    const FARMACIA_URL = 'https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec';
+    const CENTRAL_WHATSAPP_URL = 'https://wa.me/558391369980';
+    let deferredInstallPrompt = null;
+    let currentFrameUrl = '';
 
     document.addEventListener('DOMContentLoaded', () => {
-      const savedDark = localStorage.getItem('samu_dark_mode') === '1';
-      applyDarkMode(savedDark);
+      const saved = localStorage.getItem('samu_hub_dark');
+      const isDark = saved === null ? true : saved === '1';
+      applyTheme(isDark);
 
-      const logoImg = document.getElementById('samuLogoImg');
-      if (logoImg) {
-        logoImg.src = OFFICIAL_SAMU_LOGO;
+      const waEl = document.getElementById('whatsappCentralBtn');
+      if (waEl && CENTRAL_WHATSAPP_URL && CENTRAL_WHATSAPP_URL.trim()) {
+        waEl.href = CENTRAL_WHATSAPP_URL.trim();
       }
 
-      const todayIso = getLocalTodayIso();
-      document.getElementById('dataPlantao').value = todayIso;
-      document.getElementById('filterData').value = todayIso;
-      updateShiftDateHeader();
-
-      google.script.run.withSuccessHandler(populateConfig).getSystemConfig();
-
-      const initialView = '<?= initialView ?>';
-      if (initialView === 'painel') switchView('painel');
+      registerServiceWorker();
     });
 
-    function formatIsoToBr(iso) {
-      if (!iso || !iso.includes('-')) return '';
-      const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y}`;
+    function openAppFrame(title, url) {
+      if (!url || !url.trim()) return;
+      currentFrameUrl = url.trim();
+      document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;
+      document.getElementById('appFrameStage').src = currentFrameUrl;
+      document.getElementById('hubMainView').classList.add('hidden');
+      document.getElementById('appFrameOverlay').classList.remove('hidden');
     }
 
-    function updateShiftDateHeader() {
-      const iso = document.getElementById('dataPlantao').value;
-      const br = formatIsoToBr(iso);
-      if (!br || !iso.includes('-')) {
-        document.getElementById('shiftDateHeader').textContent = 'Não informada';
-        return;
-      }
-      const [y, m, d] = iso.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-      const diaNome = dias[dt.getDay()] || '';
-      document.getElementById('shiftDateHeader').textContent = diaNome ? `${br} • ${diaNome}` : br;
+    function reloadAppFrame() {
+      const frame = document.getElementById('appFrameStage');
+      if (!frame || !currentFrameUrl) return;
+      frame.src = 'about:blank';
+      setTimeout(() => {
+        frame.src = currentFrameUrl;
+      }, 60);
     }
 
-    function clearDateFilter() {
-      document.getElementById('filterData').value = '';
-      renderCards();
+    function closeAppFrame() {
+      document.getElementById('appFrameOverlay').classList.add('hidden');
+      document.getElementById('appFrameStage').src = 'about:blank';
+      document.getElementById('hubMainView').classList.remove('hidden');
+      currentFrameUrl = '';
     }
 
-    function resetFormForNextTeam() {
-      ['baseInput', 'medico', 'telefoneMedico', 'enfermeiro', 'tecnico', 'condutor', 'telefone1', 'telefone2', 'observacoes'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
-      document.getElementById('statusVtr').value = 'ATIVA';
-      document.querySelectorAll('input[name="comunicacao"]').forEach(cb => {
-        cb.checked = true;
-      });
-      onVtrChange();
-      updateShiftDateHeader();
-    }
-
-    function getInstitutionalNoticeText() {
-      const linkAcesso = PORTAL_APP_URL && PORTAL_APP_URL.trim()
-        ? PORTAL_APP_URL.trim()
-        : 'https://ap-store.github.io/Central-de-Regula-o-Regional-SAMU-Sousa-PB/';
-
-      return [
-        'CENTRAL DE REGULAÇÃO REGIONAL SAMU 192 – SOUSA-PB',
-        'COMUNICADO INSTITUCIONAL ÀS EQUIPES (USA E USB) – VIGÊNCIA JANEIRO/2027',
-        '',
-        'Prezadas equipes das bases descentralizadas,',
-        '',
-        'Informamos que, a partir de janeiro de 2027, o registro das equipes de plantão passará a ser realizado exclusivamente por meio do novo aplicativo operacional, deixando o modo utilizado anteriormente de ser válido.',
-        '',
-        'Reforçamos a obrigatoriedade do envio atualizado das informações de equipe nos dois marcos diários de plantão, às 07h e às 19h, bem como sempre que houver alteração na composição da equipe ou no status da viatura (ATIVA, BAIXADA ou DESINFECÇÃO).',
-        '',
-        'Acesse o aplicativo pelo link oficial:',
-        linkAcesso,
-        '',
-        'A adesão imediata ao novo fluxo a partir de janeiro/2027 é fundamental para manter o controle das viaturas, a precisão das informações na Central e a agilidade na regulação médica.',
-        '',
-        'Contamos com o compromisso de todos no atendimento à população.',
-        '',
-        'Central de Regulação Regional – SAMU 192 (Sousa-PB)',
-        'R. Cônego José Viana, 34 – Estação, Sousa – PB'
-      ].join('\n');
-    }
-
-    function copyInstitutionalNotice() {
-      const text = getInstitutionalNoticeText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('Comunicado institucional com o link do aplicativo copiado!'))
-          .catch(() => fallbackCopyText(text));
-      } else {
-        fallbackCopyText(text);
-      }
-    }
-
-    function fallbackCopyText(text) {
-      const helper = document.createElement('textarea');
-      helper.value = text;
-      helper.setAttribute('readonly', '');
-      helper.style.position = 'fixed';
-      helper.style.opacity = '0';
-      document.body.appendChild(helper);
-      helper.select();
-      try {
-        document.execCommand('copy');
-        showToast('Comunicado institucional com o link do aplicativo copiado!');
-      } catch (err) {
-        showToast('Não foi possível copiar automaticamente neste navegador.');
-      }
-      document.body.removeChild(helper);
-    }
-
-    function applyDarkMode(enabled) {
-      document.body.classList.toggle('dark-mode', enabled);
-      document.getElementById('btnDarkMode').textContent = enabled ? 'Modo Claro' : 'Modo Noturno';
-      localStorage.setItem('samu_dark_mode', enabled ? '1' : '0');
-    }
-
-    function toggleDarkMode() {
-      const next = !document.body.classList.contains('dark-mode');
-      applyDarkMode(next);
-    }
-
-    function onLogoLoaded() {
-      document.getElementById('samuLogoImg').style.display = 'block';
-      document.getElementById('samuLogoFallback').style.display = 'none';
-    }
-
-    function onLogoError() {
-      document.getElementById('samuLogoImg').style.display = 'none';
-      document.getElementById('samuLogoFallback').style.display = 'flex';
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
-    }
-
-    function syncLogoffButton() {
-      const painelVisible = !document.getElementById('view-painel').classList.contains('hidden');
-      const btnLogoff = document.getElementById('btnLogoff');
-      btnLogoff.classList.toggle('hidden', !(painelVisible && isPainelAuthenticated));
-    }
-
-    function switchView(viewName) {
-      document.getElementById('view-form').classList.toggle('hidden', viewName !== 'form');
-      document.getElementById('view-painel').classList.toggle('hidden', viewName !== 'painel');
-      syncLogoffButton();
-      if (viewName === 'painel' && isPainelAuthenticated && currentPin) {
-        loadDashboard();
-      }
-    }
-
-    function handleLogoff() {
-      currentPin = '';
-      isPainelAuthenticated = false;
-      allRecords = [];
-      filteredRecords = [];
-      activeModalRecord = null;
-      closeTeamModal();
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('painelContent').classList.add('hidden');
-      document.getElementById('painelAuthCard').classList.remove('hidden');
-      syncLogoffButton();
-      showToast('Sessão do Painel da Regulação encerrada.');
-    }
-
-    function renderCentralTeam(team) {
-      const ct = team || {};
-      const ro = ct.radioOperador || 'Não informado';
-      const m1 = ct.medicoRegulador1 || 'Não informado';
-      const m2 = ct.medicoRegulador2 || 'Não informado';
-      const m3 = ct.medicoRegulador3 || 'Não informado';
-      const tarms = ct.tarms || 'Não informado';
-
-      document.getElementById('centralRoDisplay').textContent = ro;
-      document.getElementById('centralMed1Display').textContent = m1;
-      document.getElementById('centralMed2Display').textContent = m2;
-      document.getElementById('centralMed3Display').textContent = m3;
-      document.getElementById('centralTarmsDisplay').textContent = tarms;
-
-      document.getElementById('cfgCentralRo').value = ct.radioOperador || '';
-      document.getElementById('cfgCentralMed1').value = ct.medicoRegulador1 || '';
-      document.getElementById('cfgCentralMed2').value = ct.medicoRegulador2 || '';
-      document.getElementById('cfgCentralMed3').value = ct.medicoRegulador3 || '';
-      document.getElementById('cfgCentralTarms').value = ct.tarms || '';
-    }
-
-    function populateConfig(cfg) {
-      const img = document.getElementById('samuLogoImg');
-      if (img) {
-        img.src = OFFICIAL_SAMU_LOGO;
-      }
-
-      renderCentralTeam(cfg.centralTeam);
-
-      const roSel = document.getElementById('radioOperador');
-      const prevRo = roSel.value;
-      roSel.innerHTML = '';
-      (cfg.ros || []).forEach(ro => {
-        const opt = document.createElement('option');
-        opt.value = ro;
-        opt.textContent = ro;
-        roSel.appendChild(opt);
-      });
-      if (prevRo && Array.from(roSel.options).some(o => o.value === prevRo)) {
-        roSel.value = prevRo;
-      } else if (cfg.centralTeam && cfg.centralTeam.radioOperador) {
-        roSel.value = cfg.centralTeam.radioOperador;
-      }
-
-      const vtrSel = document.getElementById('vtrSelect');
-      const prevVtr = vtrSel.value;
-      vtrSel.innerHTML = '';
-      (cfg.vtrs || []).forEach(vtr => {
-        const opt = document.createElement('option');
-        opt.value = vtr;
-        opt.textContent = vtr;
-        vtrSel.appendChild(opt);
-      });
-      if (prevVtr) vtrSel.value = prevVtr;
-      onVtrChange();
-    }
-
-    function handleSaveCentralTeam() {
-      if (!currentPin) return showToast('Chave de acesso não encontrada.');
-      const btn = document.getElementById('btnSaveCentral');
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
-
-      const teamData = {
-        radioOperador: document.getElementById('cfgCentralRo').value.trim(),
-        medicoRegulador1: document.getElementById('cfgCentralMed1').value.trim(),
-        medicoRegulador2: document.getElementById('cfgCentralMed2').value.trim(),
-        medicoRegulador3: document.getElementById('cfgCentralMed3').value.trim(),
-        tarms: document.getElementById('cfgCentralTarms').value.trim()
-      };
-
-      google.script.run
-        .withSuccessHandler(res => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar Equipe da Central';
-          if (res.config) populateConfig(res.config);
-          showToast(res.message);
-        })
-        .withFailureHandler(err => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar Equipe da Central';
-          showToast('Erro: ' + err.message);
-        })
-        .saveCentralTeam(currentPin, teamData);
-    }
-
-    function onVtrChange() {
-      const vtr = String(document.getElementById('vtrSelect').value || '').trim().toUpperCase();
-      const isUsa = vtr.startsWith('USA');
-
-      const fieldMedico = document.getElementById('fieldMedico');
-      const fieldTelMed = document.getElementById('fieldTelefoneMedico');
-      const inputMedico = document.getElementById('medico');
-      const inputTelMed = document.getElementById('telefoneMedico');
-
-      fieldMedico.classList.toggle('hidden', !isUsa);
-      fieldTelMed.classList.toggle('hidden', !isUsa);
-
-      if (!isUsa) {
-        inputMedico.value = '';
-        inputTelMed.value = '';
-      }
-    }
-
-    function addOption(type) {
-      const inputId = type === 'RO' ? 'novoRoInput' : 'novaVtrInput';
-      const val = document.getElementById(inputId).value.trim();
-      if (!val) return showToast('Digite um nome ou identificação para adicionar.');
-
-      google.script.run
-        .withSuccessHandler(res => {
-          populateConfig(res);
-          if (type === 'RO') document.getElementById('radioOperador').value = val;
-          if (type === 'VTR') {
-            document.getElementById('vtrSelect').value = val.toUpperCase();
-            onVtrChange();
-          }
-          document.getElementById(inputId).value = '';
-          showToast(type === 'RO' ? 'Rádio Operador adicionado!' : 'VTR adicionada à lista!');
-        })
-        .withFailureHandler(err => showToast(err.message))
-        .addSystemOption(type, val);
-    }
-
-    function maskPhone(el) {
-      let v = el.value.replace(/\D/g, '').slice(0, 11);
-      if (v.length > 6) {
-        v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-      } else if (v.length > 2) {
-        v = `(${v.slice(0,2)}) ${v.slice(2)}`;
-      }
-      el.value = v;
-    }
-
-    function validateBeforeSubmit(isUsa) {
-      const checks = [
-        { id: 'dataPlantao', label: 'Data do Plantão' },
-        { id: 'horarioPlantao', label: 'Horário do Plantão' },
-        { id: 'radioOperador', label: 'Rádio Operador' },
-        { id: 'baseInput', label: 'Base Descentralizada' },
-        { id: 'vtrSelect', label: 'VTR' },
-        { id: 'statusVtr', label: 'Status da VTR' }
-      ];
-
-      for (const c of checks) {
-        const val = String(document.getElementById(c.id).value || '').trim();
-        if (!val) return `Preencha o campo obrigatório: ${c.label}.`;
-      }
-
-      const comunicacao = Array.from(document.querySelectorAll('input[name="comunicacao"]:checked')).map(cb => cb.value);
-      if (!comunicacao.length) return 'Selecione pelo menos um Tipo de Comunicação.';
-
-      if (isUsa) {
-        if (!String(document.getElementById('medico').value || '').trim()) {
-          return 'Para VTR USA, preencha o Médico Intervencionista.';
-        }
-        if (!String(document.getElementById('telefoneMedico').value || '').trim()) {
-          return 'Para VTR USA, preencha o Telefone do Médico Intervencionista.';
-        }
-      }
-
-      const teamChecks = [
-        { id: 'enfermeiro', label: 'Enfermeiro(a)' },
-        { id: 'condutor', label: 'Condutor(a)' },
-        { id: 'telefone1', label: 'Telefone para Contato 1' },
-        { id: 'telefone2', label: 'Telefone para Contato 2' },
-        { id: 'observacoes', label: 'Observações da Equipe' }
-      ];
-
-      for (const c of teamChecks) {
-        const val = String(document.getElementById(c.id).value || '').trim();
-        if (!val) return `Preencha o campo obrigatório: ${c.label}.`;
-      }
-
-      return '';
-    }
-
-    function handleFormSubmit(e) {
+    window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('installAppBtn').classList.remove('hidden');
+    });
 
-      const vtr = String(document.getElementById('vtrSelect').value || '').trim().toUpperCase();
-      const isUsa = vtr.startsWith('USA');
-      const errorMsg = validateBeforeSubmit(isUsa);
-      if (errorMsg) {
-        return showToast(errorMsg);
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
+    });
+
+    async function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
-
-      const comunicacao = Array.from(document.querySelectorAll('input[name="comunicacao"]:checked')).map(cb => cb.value);
-
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Enviando...';
-
-      const payload = {
-        dataPlantao: document.getElementById('dataPlantao').value,
-        horarioPlantao: document.getElementById('horarioPlantao').value,
-        radioOperador: document.getElementById('radioOperador').value,
-        base: document.getElementById('baseInput').value,
-        vtr: vtr,
-        statusVtr: document.getElementById('statusVtr').value,
-        comunicacao,
-        medico: isUsa ? document.getElementById('medico').value : '',
-        telefoneMedico: isUsa ? document.getElementById('telefoneMedico').value : '',
-        enfermeiro: document.getElementById('enfermeiro').value,
-        tecnico: document.getElementById('tecnico').value,
-        condutor: document.getElementById('condutor').value,
-        telefone1: document.getElementById('telefone1').value,
-        telefone2: document.getElementById('telefone2').value,
-        observacoes: document.getElementById('observacoes').value
-      };
-
-      google.script.run
-        .withSuccessHandler(res => {
-          btn.disabled = false;
-          btn.textContent = 'Registrar Equipe no Sistema';
-          showToast(res.message);
-          resetFormForNextTeam();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        })
-        .withFailureHandler(err => {
-          btn.disabled = false;
-          btn.textContent = 'Registrar Equipe no Sistema';
-          showToast('Erro: ' + err.message);
-        })
-        .submitTeamReport(payload);
     }
 
-    function loadDashboard() {
-      const pinInput = document.getElementById('adminPinInput');
-      if (!currentPin && pinInput.value) currentPin = pinInput.value.trim();
-      if (!currentPin) return showToast('Informe a chave de acesso do painel.');
-
-      const sheetSel = document.getElementById('sheetSelect').value;
-
-      google.script.run
-        .withSuccessHandler(data => {
-          isPainelAuthenticated = true;
-          document.getElementById('painelAuthCard').classList.add('hidden');
-          document.getElementById('painelContent').classList.remove('hidden');
-          syncLogoffButton();
-
-          if (data.config) {
-            populateConfig(data.config);
-          }
-
-          const sel = document.getElementById('sheetSelect');
-          sel.innerHTML = '';
-          (data.availableSheets || []).forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.textContent = name;
-            if (name === data.sheetName) opt.selected = true;
-            sel.appendChild(opt);
-          });
-
-          allRecords = data.records || [];
-          renderCards();
-        })
-        .withFailureHandler(err => {
-          currentPin = '';
-          isPainelAuthenticated = false;
-          syncLogoffButton();
-          showToast(err.message);
-        })
-        .getDashboardData(currentPin, sheetSel);
+    function onHubLogoLoad() {
+      document.getElementById('samuHubLogo').style.display = 'block';
+      document.getElementById('samuHubLogoFallback').style.display = 'none';
     }
 
-    function classifyStatus(statusRaw) {
-      const s = String(statusRaw || '').toUpperCase();
-      if (s.includes('DESINFEC')) return { key: 'desinfeccao', label: 'DESINFECÇÃO' };
-      if (s.includes('BAIXA')) return { key: 'baixada', label: 'BAIXADA' };
-      return { key: 'ativa', label: 'ATIVA' };
+    function onHubLogoError() {
+      document.getElementById('samuHubLogo').style.display = 'none';
+      document.getElementById('samuHubLogoFallback').style.display = 'flex';
     }
 
-    function renderCards() {
-      const isoDateFilter = document.getElementById('filterData').value.trim();
-      const brDateFilter = formatIsoToBr(isoDateFilter);
-      const statusFilter = document.getElementById('filterStatus').value;
-      const search = document.getElementById('filterSearch').value.trim().toLowerCase();
-
-      filteredRecords = allRecords.filter(r => {
-        const st = classifyStatus(r.statusVtr);
-        if (brDateFilter && String(r.dataPlantao || '').trim() !== brDateFilter) return false;
-        if (statusFilter !== 'TODOS' && st.label !== statusFilter) return false;
-
-        if (search) {
-          const blob = [
-            r.base, r.vtr, r.radioOperador, r.medico, r.telefoneMedico, r.enfermeiro, r.tecnico, r.condutor, r.observacoes
-          ].join(' ').toLowerCase();
-          if (!blob.includes(search)) return false;
-        }
-        return true;
-      });
-
-      const ativasCount = filteredRecords.filter(r => classifyStatus(r.statusVtr).key === 'ativa').length;
-      const baixadasCount = filteredRecords.filter(r => classifyStatus(r.statusVtr).key === 'baixada').length;
-      const desinfCount = filteredRecords.filter(r => classifyStatus(r.statusVtr).key === 'desinfeccao').length;
-
-      document.getElementById('kpiTotal').textContent = filteredRecords.length;
-      document.getElementById('kpiAtivas').textContent = ativasCount;
-      document.getElementById('kpiBaixadas').textContent = baixadasCount;
-      document.getElementById('kpiDesinfeccao').textContent = desinfCount;
-
-      const container = document.getElementById('teamsContainer');
-      if (!filteredRecords.length) {
-        container.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Nenhuma equipe encontrada para os filtros selecionados.</div>';
-        return;
-      }
-
-      container.innerHTML = filteredRecords.map((r, index) => {
-        const st = classifyStatus(r.statusVtr);
-        const nomesResumo = [r.enfermeiro, r.condutor, r.medico].filter(Boolean).join(' • ');
-        return `
-          <button type="button" class="team-card status-${st.key}" onclick="openTeamModal(${index})">
-            <div class="team-top">
-              <div class="vtr-tag">${escapeHtml(r.vtr)} <span class="base-tag">• ${escapeHtml(r.base)}</span></div>
-              <span class="badge badge-${st.key}">${escapeHtml(st.label)}</span>
-            </div>
-            <div class="team-meta">${escapeHtml(r.dataPlantao)} (${escapeHtml(r.horarioPlantao)}) • RO: ${escapeHtml(r.radioOperador)}</div>
-            <div class="team-summary">${escapeHtml(nomesResumo || 'Equipe informada')}</div>
-            <div class="team-hint">Toque para detalhes, status e WhatsApp →</div>
-          </button>
-        `;
-      }).join('');
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      document.getElementById('themeToggle').textContent = dark ? 'Modo Claro' : 'Modo Noturno';
+      localStorage.setItem('samu_hub_dark', dark ? '1' : '0');
     }
 
-    function openTeamModal(index) {
-      const r = filteredRecords[index];
-      if (!r) return;
-      activeModalRecord = r;
-      const st = classifyStatus(r.statusVtr);
-
-      document.getElementById('modalTitle').textContent = `${r.vtr} • ${r.base}`;
-      document.getElementById('modalMeta').textContent = `${r.dataPlantao} (${r.horarioPlantao}) • RO: ${r.radioOperador}`;
-
-      const badge = document.getElementById('modalBadge');
-      badge.className = `badge badge-${st.key}`;
-      badge.textContent = st.label;
-
-      document.getElementById('modalStatusSelect').value = st.label;
-      document.getElementById('modalStatusNote').value = '';
-
-      document.getElementById('modalDetails').innerHTML = `
-        ${r.medico ? `<div><strong>Médico Intervencionista:</strong> ${escapeHtml(r.medico)}${r.telefoneMedico ? ` (${escapeHtml(r.telefoneMedico)})` : ''}</div>` : ''}
-        ${r.enfermeiro ? `<div><strong>Enfermeiro(a):</strong> ${escapeHtml(r.enfermeiro)}</div>` : ''}
-        ${r.condutor ? `<div><strong>Condutor(a):</strong> ${escapeHtml(r.condutor)}</div>` : ''}
-        ${r.tecnico ? `<div><strong>Téc. Enfermagem:</strong> ${escapeHtml(r.tecnico)}</div>` : ''}
-        ${r.comunicacao ? `<div><strong>Comunicação:</strong> ${escapeHtml(r.comunicacao)}</div>` : ''}
-        ${r.observacoes ? `<div><strong>Observações:</strong> ${escapeHtml(r.observacoes)}</div>` : ''}
-      `;
-
-      const waButtons = [];
-      if (r.waUrlMedico) waButtons.push(`<a class="btn btn-wa" href="${r.waUrlMedico}" target="_blank">WhatsApp Médico (${escapeHtml(r.telefoneMedico)})</a>`);
-      if (r.waUrl1) waButtons.push(`<a class="btn btn-wa" href="${r.waUrl1}" target="_blank">WhatsApp 1 (${escapeHtml(r.telefone1)})</a>`);
-      if (r.waUrl2) waButtons.push(`<a class="btn btn-wa" href="${r.waUrl2}" target="_blank">WhatsApp 2 (${escapeHtml(r.telefone2)})</a>`);
-
-      document.getElementById('modalWaRow').innerHTML = waButtons.length
-        ? waButtons.join('')
-        : '<span style="font-size:13px; color:var(--muted);">Nenhum número de WhatsApp cadastrado.</span>';
-
-      document.getElementById('teamModal').classList.remove('hidden');
-    }
-
-    function saveModalStatus() {
-      if (!activeModalRecord) return;
-      const newStatus = document.getElementById('modalStatusSelect').value;
-      const noteText = document.getElementById('modalStatusNote').value.trim();
-      const sheetName = document.getElementById('sheetSelect').value;
-      const btn = document.getElementById('btnSaveStatus');
-
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
-
-      google.script.run
-        .withSuccessHandler(res => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar Status da VTR';
-          showToast(res.message);
-          closeTeamModal();
-          loadDashboard();
-        })
-        .withFailureHandler(err => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar Status da VTR';
-          showToast('Erro: ' + err.message);
-        })
-        .updateVtrStatusOnly(currentPin, sheetName, activeModalRecord.rowNumber, newStatus, noteText);
-    }
-
-    function closeTeamModal() {
-      activeModalRecord = null;
-      document.getElementById('teamModal').classList.add('hidden');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function toggleTheme() {
+      const next = !document.body.classList.contains('dark-mode');
+      applyTheme(next);
     }
   </script>
 </body>

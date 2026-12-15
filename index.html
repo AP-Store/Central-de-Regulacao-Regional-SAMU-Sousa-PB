@@ -19,6 +19,7 @@
       --accent: #dc2626;
       --emerald: #16a34a;
       --chat-accent: #0284c7;
+      --fichas-accent: #d97706;
       --manual-accent: #7c3aed;
       --wa-green: #15803d;
       --wa-hover: #166534;
@@ -40,6 +41,7 @@
       --accent: #e11d48;
       --emerald: #22c55e;
       --chat-accent: #38bdf8;
+      --fichas-accent: #fbbf24;
       --manual-accent: #a78bfa;
       --wa-green: #16a34a;
       --wa-hover: #15803d;
@@ -209,6 +211,10 @@
 
     .link-btn.chat-card {
       border-left: 5px solid var(--chat-accent);
+    }
+
+    .link-btn.fichas-card {
+      border-left: 5px solid var(--fichas-accent);
     }
 
     .manual-card {
@@ -568,6 +574,15 @@
         <span class="arrow">→</span>
       </button>
 
+      <button type="button" class="link-btn fichas-card" id="fichasLink" onclick="openAppFrame('Solicitação de Ficha de Atendimento', FICHAS_URL)">
+        <span>
+          <span class="link-title">Solicitação de Ficha de Atendimento</span>
+          <span class="link-desc">Pedido de ficha, envio de documentos e retificação</span>
+          <span class="vtr-scope-tag">Atendimento • E-mail e retirada na Central</span>
+        </span>
+        <span class="arrow">→</span>
+      </button>
+
       <section class="manual-card" aria-label="Manual do Usuário">
         <span>
           <span class="link-title">Manual do Usuário</span>
@@ -616,7 +631,8 @@
         <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-equipes')">3. Envio de Equipes</button>
         <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-farmacia')">4. Farmácia (Só Sousa)</button>
         <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-chat')">5. Chat Operacional</button>
-        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-problemas')">6. Suporte e Dicas</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-fichas')">6. Fichas de Atendimento</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-problemas')">7. Suporte e Dicas</button>
       </div>
 
       <div id="hubManualBody" class="manual-body">
@@ -624,7 +640,7 @@
           <div class="manual-box-title">1. Introdução e Finalidade do Aplicativo</div>
           <p>Este aplicativo reúne os principais canais operacionais da <strong>Central de Regulação Regional – Sousa-PB</strong> em um único ponto de acesso, facilitando a rotina das equipes nas bases, nas viaturas e na regulação.</p>
           <ul>
-            <li><strong>Tela inicial unificada:</strong> permite abrir rapidamente <em>Envio de Equipes</em>, <em>Sistema Farmácia</em>, <em>Chat Operacional</em>, este <em>Manual do Usuário</em> e o <em>WhatsApp da Central</em>.</li>
+            <li><strong>Tela inicial unificada:</strong> permite abrir rapidamente <em>Envio de Equipes</em>, <em>Sistema Farmácia</em>, <em>Chat Operacional</em>, <em>Solicitação de Ficha de Atendimento</em>, este <em>Manual do Usuário</em> e o <em>WhatsApp da Central</em>.</li>
             <li><strong>Instalação no celular:</strong> use o botão <strong>Instalar App</strong> (quando exibido) ou a opção de adicionar à tela inicial do navegador para usar como aplicativo.</li>
           </ul>
         </div>
@@ -666,8 +682,17 @@
           </ul>
         </div>
 
+        <div id="m-fichas" class="manual-box">
+          <div class="manual-box-title">6. Solicitação de Ficha de Atendimento</div>
+          <p>Permite solicitar fichas de atendimento, anexar documentos e acompanhar o andamento do pedido.</p>
+          <ul>
+            <li><strong>Retificação e envio de documentos:</strong> caso o status fique como <em>Aguardando Documento</em>, reenvie a documentação solicitada para continuidade da análise.</li>
+            <li><strong>Entrega e retirada:</strong> a entrega ocorre conforme o fluxo configurado (por e-mail e/ou retirada presencial na Central, em <strong>R. Cônego José Viana, 34 – Estação, Sousa – PB, 58803-160</strong>).</li>
+          </ul>
+        </div>
+
         <div id="m-problemas" class="manual-box">
-          <div class="manual-box-title">6. Solução de Problemas, Boas Práticas e Privacidade</div>
+          <div class="manual-box-title">7. Solução de Problemas, Boas Práticas e Privacidade</div>
           <ul>
             <li><strong>Tela travada ou desatualizada:</strong> toque em <strong>Atualizar</strong> na barra superior do módulo aberto ou recarregue o aplicativo.</li>
             <li><strong>Necessidade de suporte:</strong> em caso de falha de acesso, dúvida operacional ou ocorrência crítica, acione o botão <strong>Falar no WhatsApp da Central</strong> (<em>(83) 9136-9980</em>).</li>
@@ -703,6 +728,7 @@
     const EQUIPES_URL = 'https://script.google.com/macros/s/AKfycbyKv6KcI-9C0DwGWkEz4coNDAtuCl2dZp02d7eDGoJWg6K4f9LaaqwdnIuvWtzEZ2FT/exec';
     const FARMACIA_URL = 'https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec';
     const CHAT_URL = 'https://script.google.com/macros/s/AKfycbxk3ff0L8ZGfHNC9mkoUTDZNIl5n1H-5IkN_N9cwKheiSnrOLgYCFJavumgHWAZpa92XA/exec';
+    const FICHAS_URL = 'https://SEU-LINK-DO-APP-DE-FICHAS/exec';
     const CENTRAL_WHATSAPP_URL = 'https://wa.me/558391369980';
     let deferredInstallPrompt = null;
     let currentFrameUrl = '';
@@ -786,7 +812,7 @@
     });
 
     function openAppFrame(title, url) {
-      if (!url || !url.trim()) return;
+      if (!url || !url.trim() || url.includes('SEU-LINK-DO-APP-DE-FICHAS')) return;
       requestHubNotificationPermission();
       currentFrameUrl = url.trim();
       document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;

@@ -387,7 +387,7 @@
       <h1 class="hub-title">Central de Regulação Regional – Sousa-PB</h1>
       <p class="hub-sub">Acesso rápido aos sistemas operacionais das bases e da Central</p>
       <span class="cycle-pill">Vigência • Janeiro 2027</span>
-      <span class="cycle-pill">v1.0.1</span>
+      <span class="cycle-pill">v1.0.0</span>
     </div>
 
     <nav class="link-list" aria-label="Sistemas do SAMU">
@@ -444,9 +444,8 @@
     <div class="frame-bar">
       <div class="frame-title" id="frameTitleLabel">SAMU 192 Sousa-PB</div>
       <div class="frame-actions">
-        <button type="button" class="frame-btn" onclick="openCurrentDirect()">Abrir direto</button>
         <button type="button" class="frame-btn" onclick="reloadAppFrame()">Atualizar</button>
-        <button type="button" class="frame-btn back" onclick="closeAppFrame()">← Hub</button>
+        <button type="button" class="frame-btn back" onclick="closeAppFrame()">← Tela inicial</button>
       </div>
     </div>
     <iframe
@@ -480,21 +479,58 @@
         waEl.href = CENTRAL_WHATSAPP_URL.trim();
       }
 
+      requestHubNotificationPermission();
       registerServiceWorker();
+    });
+
+    function requestHubNotificationPermission() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        try {
+          Notification.requestPermission().catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function triggerHubNativeNotification(title, body) {
+      const notifTitle = title || 'SAMU 192 • Chat Operacional';
+      const notifBody = body || 'Nova mensagem recebida.';
+      const iconUrl = 'https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png';
+
+      if (!('Notification' in window)) return;
+
+      if (Notification.permission === 'granted') {
+        try {
+          new Notification(notifTitle, { body: notifBody, icon: iconUrl });
+        } catch (e) {}
+      } else if (Notification.permission !== 'denied') {
+        try {
+          Notification.requestPermission().then((perm) => {
+            if (perm === 'granted') {
+              new Notification(notifTitle, { body: notifBody, icon: iconUrl });
+            }
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || data.type !== 'SAMU_HUB_NOTIFICATION') return;
+
+      triggerHubNativeNotification(
+        data.title || 'SAMU 192 • Chat Operacional',
+        data.body || 'Nova mensagem recebida.'
+      );
     });
 
     function openAppFrame(title, url) {
       if (!url || !url.trim()) return;
+      requestHubNotificationPermission();
       currentFrameUrl = url.trim();
       document.getElementById('frameTitleLabel').textContent = `SAMU 192 • ${title}`;
       document.getElementById('appFrameStage').src = currentFrameUrl;
       document.getElementById('hubMainView').classList.add('hidden');
       document.getElementById('appFrameOverlay').classList.remove('hidden');
-    }
-
-    function openCurrentDirect() {
-      if (!currentFrameUrl) return;
-      window.open(currentFrameUrl, '_blank', 'noopener,noreferrer');
     }
 
     function reloadAppFrame() {

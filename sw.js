@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samu-sousa-hub-v2';
+const CACHE_NAME = 'samu-sousa-hub-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

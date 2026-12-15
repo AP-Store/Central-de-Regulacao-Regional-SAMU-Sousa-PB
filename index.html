@@ -19,6 +19,7 @@
       --accent: #dc2626;
       --emerald: #16a34a;
       --chat-accent: #0284c7;
+      --manual-accent: #7c3aed;
       --wa-green: #15803d;
       --wa-hover: #166534;
       --emerald-bg: rgba(22, 163, 74, 0.12);
@@ -39,6 +40,7 @@
       --accent: #e11d48;
       --emerald: #22c55e;
       --chat-accent: #38bdf8;
+      --manual-accent: #a78bfa;
       --wa-green: #16a34a;
       --wa-hover: #15803d;
       --emerald-bg: rgba(34, 197, 94, 0.14);
@@ -209,6 +211,39 @@
       border-left: 5px solid var(--chat-accent);
     }
 
+    .manual-card {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--manual-accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.06);
+      text-align: left;
+    }
+
+    .manual-open-btn {
+      background: var(--manual-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .manual-open-btn:hover {
+      filter: brightness(1.08);
+    }
+
     .wa-btn {
       width: 100%;
       background: var(--wa-green);
@@ -251,6 +286,7 @@
       color: var(--muted);
       display: block;
       margin-top: 3px;
+      line-height: 1.38;
     }
 
     .vtr-scope-tag {
@@ -302,6 +338,120 @@
       text-align: right;
       opacity: 0.78;
       pointer-events: none;
+    }
+
+    /* Modal do Manual Completo */
+    .manual-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, 0.76);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .manual-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .manual-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manual-dialog-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .manual-dialog-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .manual-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+    }
+
+    .manual-nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .manual-nav-btn:hover {
+      border-color: var(--manual-accent);
+      color: var(--manual-accent);
+    }
+
+    .manual-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .manual-box {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .manual-box.highlight-sousa {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .manual-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .manual-box p,
+    .manual-box li {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .manual-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .frame-overlay {
@@ -404,7 +554,7 @@
         <span>
           <span class="link-title">Sistema Farmácia</span>
           <span class="link-desc">Solicitação de insumos, controle CAF e painel restrito</span>
-          <span class="vtr-scope-tag">Exclusivo: USA 01/01 • USB 01, 02, 03, 20 e 21</span>
+          <span class="vtr-scope-tag">Exclusivo VTR Sousa: USA 01/01 • USB 01, 02, 03, 20 e 21</span>
         </span>
         <span class="arrow">→</span>
       </button>
@@ -417,6 +567,15 @@
         </span>
         <span class="arrow">→</span>
       </button>
+
+      <section class="manual-card" aria-label="Manual do Usuário">
+        <span>
+          <span class="link-title">Manual do Usuário</span>
+          <span class="link-desc">Guia completo de uso do aplicativo. Atenção: Sistema Farmácia exclusivo para as VTR da cidade de Sousa.</span>
+          <span class="vtr-scope-tag">Todos os módulos • Farmácia apenas VTR Sousa</span>
+        </span>
+        <button type="button" class="manual-open-btn" onclick="openHubManual()">Abrir Manual</button>
+      </section>
 
       <a
         class="wa-btn"
@@ -437,6 +596,85 @@
       R. Cônego José Viana, 34 – Estação, Sousa – PB<br/>
       Central de Regulação Regional SAMU 192<br/>
       WhatsApp: 83 9136-9980
+    </div>
+  </div>
+
+  <!-- Modal do Manual do Usuário Completo do Aplicativo -->
+  <div id="hubManualModal" class="manual-backdrop hidden" onclick="if(event.target===this) closeHubManual()">
+    <div class="manual-dialog" role="dialog" aria-modal="true" aria-labelledby="hubManualTitle">
+      <div class="manual-header">
+        <div>
+          <div id="hubManualTitle" class="manual-dialog-title">Manual do Usuário • Aplicativo SAMU 192 Sousa-PB</div>
+          <div class="manual-dialog-sub">Instruções práticas para acesso, entrada e saída, módulos operacionais e boas práticas no plantão.</div>
+        </div>
+        <button type="button" class="pill-btn" onclick="closeHubManual()">Fechar</button>
+      </div>
+
+      <div class="manual-nav" role="navigation" aria-label="Seções do Manual">
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-intro')">1. Visão Geral</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-acesso')">2. Entrada e Saída</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-equipes')">3. Envio de Equipes</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-farmacia')">4. Farmácia (Só Sousa)</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-chat')">5. Chat Operacional</button>
+        <button type="button" class="manual-nav-btn" onclick="jumpToHubManual('m-problemas')">6. Suporte e Dicas</button>
+      </div>
+
+      <div id="hubManualBody" class="manual-body">
+        <div id="m-intro" class="manual-box">
+          <div class="manual-box-title">1. Introdução e Finalidade do Aplicativo</div>
+          <p>Este aplicativo reúne os principais canais operacionais da <strong>Central de Regulação Regional – Sousa-PB</strong> em um único ponto de acesso, facilitando a rotina das equipes nas bases, nas viaturas e na regulação.</p>
+          <ul>
+            <li><strong>Tela inicial unificada:</strong> permite abrir rapidamente <em>Envio de Equipes</em>, <em>Sistema Farmácia</em>, <em>Chat Operacional</em>, este <em>Manual do Usuário</em> e o <em>WhatsApp da Central</em>.</li>
+            <li><strong>Instalação no celular:</strong> use o botão <strong>Instalar App</strong> (quando exibido) ou a opção de adicionar à tela inicial do navegador para usar como aplicativo.</li>
+          </ul>
+        </div>
+
+        <div id="m-acesso" class="manual-box">
+          <div class="manual-box-title">2. Entrada, Troca de Plantão e Saída do Sistema</div>
+          <ul>
+            <li><strong>Antes de operar:</strong> abra o módulo desejado e preencha sua identificação (base, função, VTR e nome ou credenciais da Central, conforme a tela de cada módulo).</li>
+            <li><strong>Ao trocar de profissional ou encerrar o plantão:</strong> utilize a opção de sair/trocar no módulo para não deixar registros ativos em nome de outro membro da equipe.</li>
+            <li><strong>Voltar para a tela inicial:</strong> no topo do aplicativo aberto, toque em <strong>← Tela inicial</strong> para retornar ao menu principal.</li>
+          </ul>
+        </div>
+
+        <div id="m-equipes" class="manual-box">
+          <div class="manual-box-title">3. Envio de Equipes</div>
+          <p>Utilizado para o registro de composição e plantão (<strong>07h e 19h</strong>) e acompanhamento pela regulação.</p>
+          <ul>
+            <li><strong>Abrangência:</strong> disponível para todas as bases atendidas pela Central de Regulação Regional (<strong>5 USA e 23 USB</strong>).</li>
+            <li><strong>Preenchimento:</strong> confira base, viatura e integrantes do turno antes de confirmar o envio.</li>
+          </ul>
+        </div>
+
+        <div id="m-farmacia" class="manual-box highlight-sousa">
+          <div class="manual-box-title">4. Sistema Farmácia — Exclusivo para as VTR da Cidade de Sousa</div>
+          <p><strong>Atenção importante:</strong> o <strong>Sistema Farmácia</strong> (solicitação de insumos, controle CAF e painel restrito) destina-se <strong>exclusivamente às viaturas (VTR) da cidade de Sousa</strong>.</p>
+          <ul>
+            <li><strong>Viaturas abrangidas:</strong> <strong>USA 01/01</strong> e <strong>USB 01, 02, 03, 20 e 21</strong>.</li>
+            <li><strong>Bases de fora de Sousa:</strong> viaturas de outras bases não devem utilizar este módulo para solicitação de insumos locais de Sousa; o fluxo de equipes e comunicação ocorre pelos respectivos módulos operacionais e pela Central.</li>
+            <li><strong>Conferência do pedido:</strong> revise itens, quantidades disponíveis e dados da viatura antes de enviar a solicitação.</li>
+          </ul>
+        </div>
+
+        <div id="m-chat" class="manual-box">
+          <div class="manual-box-title">5. Chat Operacional, Alertas e Vistos</div>
+          <p>Canal direto entre as bases, viaturas e a Central de Regulação (<strong>Canal Geral</strong> e salas por base).</p>
+          <ul>
+            <li><strong>Mensagens e tags rápidas:</strong> selecione a sala correta, utilize as tags operacionais rápidas quando aplicável e escreva mensagens objetivas.</li>
+            <li><strong>Notificações e vistos:</strong> acompanhe os indicadores de mensagens não lidas, o som de alerta e a confirmação de leitura (<em>Visto</em>) para alinhar o atendimento.</li>
+          </ul>
+        </div>
+
+        <div id="m-problemas" class="manual-box">
+          <div class="manual-box-title">6. Solução de Problemas, Boas Práticas e Privacidade</div>
+          <ul>
+            <li><strong>Tela travada ou desatualizada:</strong> toque em <strong>Atualizar</strong> na barra superior do módulo aberto ou recarregue o aplicativo.</li>
+            <li><strong>Necessidade de suporte:</strong> em caso de falha de acesso, dúvida operacional ou ocorrência crítica, acione o botão <strong>Falar no WhatsApp da Central</strong> (<em>(83) 9136-9980</em>).</li>
+            <li><strong>Privacidade e segurança:</strong> evite expor dados pessoais desnecessários em mensagens operacionais e encerre sua identificação ao concluir o turno em aparelhos compartilhados.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -482,6 +720,30 @@
       requestHubNotificationPermission();
       registerServiceWorker();
     });
+
+    function openHubManual() {
+      const modal = document.getElementById('hubManualModal');
+      const body = document.getElementById('hubManualBody');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (body) body.scrollTop = 0;
+    }
+
+    function closeHubManual() {
+      const modal = document.getElementById('hubManualModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function jumpToHubManual(sectionId) {
+      const target = document.getElementById(sectionId);
+      const body = document.getElementById('hubManualBody');
+      if (target && body) {
+        body.scrollTo({
+          top: target.offsetTop - body.offsetTop - 4,
+          behavior: 'smooth'
+        });
+      }
+    }
 
     function requestHubNotificationPermission() {
       if ('Notification' in window && Notification.permission === 'default') {
